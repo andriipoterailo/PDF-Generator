@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Счёт {{ invoice_id }}</title>
+    <style>
+        body {
+            font-family: 'InvoiceFont', sans-serif;
+            font-size: 12pt;
+            color: #222;
+            margin: 40px;
+        }
+        h1 {
+            font-size: 20pt;
+            margin-bottom: 4px;
+        }
+        .meta {
+            color: #555;
+            margin-bottom: 24px;
+        }
+        .section-title {
+            font-weight: bold;
+            margin: 16px 0 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px 10px;
+            text-align: left;
+        }
+        th {
+            background: #f0f0f0;
+        }
+        .num {
+            text-align: right;
+        }
+        .total {
+            margin-top: 16px;
+            font-size: 14pt;
+            font-weight: bold;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <h1>Счёт на оплату № {{ invoice_id }}</h1>
+    <div class="meta">Дата: {{ date }}</div>
+
+    <div class="section-title">Покупатель</div>
+    <div>{{ customer_name }}</div>
+    <div>{{ customer_address }}</div>
+
+    <div class="section-title">Позиции</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Наименование</th>
+                <th class="num">Кол-во</th>
+                <th class="num">Цена</th>
+                <th class="num">Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td class="num">{{ item.quantity }}</td>
+                <td class="num">{{ "%.2f"|format(item.price) }} ₽</td>
+                <td class="num">{{ "%.2f"|format(item.quantity * item.price) }} ₽</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total">Итого: {{ "%.2f"|format(total) }} ₽</div>
+</body>
+</html>

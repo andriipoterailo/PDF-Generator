@@ -1,0 +1,34 @@
+[
+  {
+    "invoice_id": "INV-001",
+    "date": "2026-06-01",
+    "customer_name": "ООО «Ромашка»",
+    "customer_address": "г. Москва, ул. Ленина, д. 1",
+    "items": [
+      {"name": "Консультация", "quantity": 2, "price": 1500.0},
+      {"name": "Разработка сайта", "quantity": 1, "price": 45000.0}
+    ],
+    "total": 48000.0
+  },
+  {
+    "invoice_id": "INV-002",
+    "date": "2026-06-05",
+    "customer_name": "ИП Иванов А.С.",
+    "customer_address": "г. Санкт-Петербург, Невский пр., д. 10",
+    "items": [
+      {"name": "Техническая поддержка", "quantity": 3, "price": 2000.0},
+      {"name": "Обучение персонала", "quantity": 1, "price": 12000.0}
+    ],
+    "total": 18000.0
+  },
+  {
+    "invoice_id": "INV-003",
+    "date": "2026-06-10",
+    "customer_name": "АО «ТехноПром»",
+    "customer_address": "г. Казань, ул. Баумана, д. 25",
+    "items": [
+      {"name": "Аудит безопасности", "quantity": 1, "price": 35000.0}
+    ],
+    "total": 35000.0
+  }
+]
